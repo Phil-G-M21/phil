@@ -537,17 +537,13 @@
     #hero { padding: 110px 22px 60px; }
     .hero-grid { grid-template-columns: 1fr; gap: 56px; }
     .hero-pfp-wrap { order: -1; }
-    /* container grows with the labels instead of a fixed square, so nothing overflows onto the text */
-    .pfp-container { width: 230px; height: auto; }
-    .pfp-img { height: auto; aspect-ratio: 1 / 1; }
-    .pfp-ring, .pfp-tick { display: none; }
-    /* labels sit in a clean row under the photo and push the rest of the page down */
-    .callout { position: static; box-shadow: none; font-size: 9px; padding: 6px 10px; }
+    /* labels float around the circle like on desktop, tightened and without leader lines */
+    .pfp-container { width: 230px; height: 230px; }
+    .callout { font-size: 8.5px; padding: 5px 9px; }
     .callout::before, .callout::after { display: none; }
-    .pfp-callouts-mobile {
-      display: flex !important; flex-wrap: wrap; justify-content: center;
-      gap: 8px; margin-top: 20px;
-    }
+    .callout-1 { top: 4%; right: -2%; }
+    .callout-2 { top: 46%; left: -6%; bottom: auto; }
+    .callout-3 { bottom: 6%; right: 0; }
     .stats-inner { grid-template-columns: repeat(2,1fr); gap: 22px; padding: 26px 22px; }
     .stat-item { border-right: none; border-bottom: 1px solid var(--border-soft); padding: 0 0 16px; }
     .stat-item:nth-child(odd) { border-right: 1px solid var(--border-soft); }
@@ -560,8 +556,9 @@
   }
   @media (max-width: 480px) {
     .hero-name { font-size: 2rem; }
-    .pfp-container { width: 190px; height: auto; }
-    .pfp-callouts-mobile { margin-top: 18px; }
+    .pfp-container { width: 200px; height: 200px; }
+    .callout { font-size: 8px; padding: 4px 8px; }
+    .callout-2 { left: -2%; }
     .hero-ctas { flex-direction: column; }
     .btn-primary, .btn-outline { justify-content: center; }
     .certs-grid, .skills-grid { grid-template-columns: 1fr; }
