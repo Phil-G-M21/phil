@@ -430,6 +430,8 @@
     transition: gap 0.2s;
   }
   .project-link:hover { gap: 12px; }
+  .project-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: auto; }
+  .project-links .project-link { margin-top: 0; }
 
   /* ===== CERTS ===== */
   .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 18px; }
@@ -537,13 +539,13 @@
     #hero { padding: 110px 22px 60px; }
     .hero-grid { grid-template-columns: 1fr; gap: 56px; }
     .hero-pfp-wrap { order: -1; }
-    /* labels orbit OUTSIDE the circle so they never cover the photo */
-    .pfp-container { width: 205px; height: 205px; }
+    /* labels orbit ABOVE and BELOW the circle (sides are too narrow on mobile to clear it) */
+    .pfp-container { width: 200px; height: 200px; }
     .callout { font-size: 8.5px; padding: 5px 9px; }
     .callout::before, .callout::after { display: none; }
-    .callout-1 { top: -7%; right: -4%; }
-    .callout-2 { top: 44%; left: -18%; bottom: auto; }
-    .callout-3 { bottom: -7%; right: 2%; }
+    .callout-1 { top: -12%; left: 50%; right: auto; transform: translateX(-50%); }
+    .callout-2 { top: auto; bottom: -12%; left: 0; }
+    .callout-3 { top: auto; bottom: -12%; right: 0; }
     .stats-inner { grid-template-columns: repeat(2,1fr); gap: 22px; padding: 26px 22px; }
     .stat-item { border-right: none; border-bottom: 1px solid var(--border-soft); padding: 0 0 16px; }
     .stat-item:nth-child(odd) { border-right: 1px solid var(--border-soft); }
@@ -556,11 +558,8 @@
   }
   @media (max-width: 480px) {
     .hero-name { font-size: 2rem; }
-    .pfp-container { width: 180px; height: 180px; }
-    .callout { font-size: 8px; padding: 4px 7px; }
-    .callout-1 { right: -2%; }
-    .callout-2 { left: -12%; }
-    .callout-3 { right: 4%; }
+    .pfp-container { width: 172px; height: 172px; }
+    .callout { font-size: 7.5px; padding: 4px 7px; }
     .hero-ctas { flex-direction: column; }
     .btn-primary, .btn-outline { justify-content: center; }
     .certs-grid, .skills-grid { grid-template-columns: 1fr; }
@@ -755,7 +754,10 @@
           <div class="project-title">PROTO X</div>
           <p class="project-desc">A multi-protocol RF and security research tool for cybersecurity professionals, built on the ESP32-S3-WROOM-1 (16MB flash, 8MB PSRAM). Runs custom C firmware alongside Bruce firmware for WiFi and Bluetooth demos. Custom two-board PCB design with a planned companion app for settings and OTA updates. Headed to ConSec Accra for hands-on security education.</p>
           <div class="project-tags"><span class="tag">ESP32-S3</span><span class="tag">RF</span><span class="tag green">Bruce FW</span><span class="tag amber">Custom PCB</span><span class="tag">Open Source</span></div>
-          <a href="https://lnkd.in/p/d8i7a7-N" target="_blank" rel="noopener" class="project-link">View on LinkedIn →</a>
+          <div class="project-links">
+            <a href="https://github.com/Phil-G-M21/proto-x" target="_blank" rel="noopener" class="project-link">View on GitHub →</a>
+            <a href="https://lnkd.in/p/d8i7a7-N" target="_blank" rel="noopener" class="project-link">LinkedIn →</a>
+          </div>
         </div>
       </div>
 
