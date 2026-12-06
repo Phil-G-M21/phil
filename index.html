@@ -537,13 +537,16 @@
     #hero { padding: 110px 22px 60px; }
     .hero-grid { grid-template-columns: 1fr; gap: 56px; }
     .hero-pfp-wrap { order: -1; }
-    .pfp-container { width: 230px; height: 230px; }
-    /* callouts flow below the photo on mobile/tablet so they never cover the hero text */
+    /* container grows with the labels instead of a fixed square, so nothing overflows onto the text */
+    .pfp-container { width: 230px; height: auto; }
+    .pfp-img { height: auto; aspect-ratio: 1 / 1; }
+    .pfp-ring, .pfp-tick { display: none; }
+    /* labels sit in a clean row under the photo and push the rest of the page down */
     .callout { position: static; box-shadow: none; font-size: 9px; padding: 6px 10px; }
     .callout::before, .callout::after { display: none; }
     .pfp-callouts-mobile {
       display: flex !important; flex-wrap: wrap; justify-content: center;
-      gap: 8px; margin-top: 38px;
+      gap: 8px; margin-top: 20px;
     }
     .stats-inner { grid-template-columns: repeat(2,1fr); gap: 22px; padding: 26px 22px; }
     .stat-item { border-right: none; border-bottom: 1px solid var(--border-soft); padding: 0 0 16px; }
@@ -557,8 +560,8 @@
   }
   @media (max-width: 480px) {
     .hero-name { font-size: 2rem; }
-    .pfp-container { width: 190px; height: 190px; }
-    .pfp-callouts-mobile { margin-top: 30px; }
+    .pfp-container { width: 190px; height: auto; }
+    .pfp-callouts-mobile { margin-top: 18px; }
     .hero-ctas { flex-direction: column; }
     .btn-primary, .btn-outline { justify-content: center; }
     .certs-grid, .skills-grid { grid-template-columns: 1fr; }
