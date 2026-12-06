@@ -537,13 +537,13 @@
     #hero { padding: 110px 22px 60px; }
     .hero-grid { grid-template-columns: 1fr; gap: 56px; }
     .hero-pfp-wrap { order: -1; }
-    /* labels float around the circle like on desktop, tightened and without leader lines */
-    .pfp-container { width: 230px; height: 230px; }
+    /* labels orbit OUTSIDE the circle so they never cover the photo */
+    .pfp-container { width: 205px; height: 205px; }
     .callout { font-size: 8.5px; padding: 5px 9px; }
     .callout::before, .callout::after { display: none; }
-    .callout-1 { top: 4%; right: -2%; }
-    .callout-2 { top: 46%; left: -6%; bottom: auto; }
-    .callout-3 { bottom: 6%; right: 0; }
+    .callout-1 { top: -7%; right: -4%; }
+    .callout-2 { top: 44%; left: -18%; bottom: auto; }
+    .callout-3 { bottom: -7%; right: 2%; }
     .stats-inner { grid-template-columns: repeat(2,1fr); gap: 22px; padding: 26px 22px; }
     .stat-item { border-right: none; border-bottom: 1px solid var(--border-soft); padding: 0 0 16px; }
     .stat-item:nth-child(odd) { border-right: 1px solid var(--border-soft); }
@@ -556,9 +556,11 @@
   }
   @media (max-width: 480px) {
     .hero-name { font-size: 2rem; }
-    .pfp-container { width: 200px; height: 200px; }
-    .callout { font-size: 8px; padding: 4px 8px; }
-    .callout-2 { left: -2%; }
+    .pfp-container { width: 180px; height: 180px; }
+    .callout { font-size: 8px; padding: 4px 7px; }
+    .callout-1 { right: -2%; }
+    .callout-2 { left: -12%; }
+    .callout-3 { right: 4%; }
     .hero-ctas { flex-direction: column; }
     .btn-primary, .btn-outline { justify-content: center; }
     .certs-grid, .skills-grid { grid-template-columns: 1fr; }
