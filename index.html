@@ -539,13 +539,13 @@
     #hero { padding: 110px 22px 60px; }
     .hero-grid { grid-template-columns: 1fr; gap: 56px; }
     .hero-pfp-wrap { order: -1; }
-    /* labels orbit ABOVE and BELOW the circle (sides are too narrow on mobile to clear it) */
-    .pfp-container { width: 200px; height: 200px; }
-    .callout { font-size: 8.5px; padding: 5px 9px; }
+    /* one label above, one off each side, all anchored to the circle edge so none touch it or each other */
+    .pfp-container { width: 165px; height: 165px; }
+    .callout { font-size: 8px; padding: 4px 8px; }
     .callout::before, .callout::after { display: none; }
-    .callout-1 { top: -12%; left: 50%; right: auto; transform: translateX(-50%); }
-    .callout-2 { top: auto; bottom: -12%; left: 0; }
-    .callout-3 { top: auto; bottom: -12%; right: 0; }
+    .callout-1 { top: -18%; left: 50%; right: auto; bottom: auto; transform: translateX(-50%); }
+    .callout-2 { top: 50%; bottom: auto; left: auto; right: calc(100% + 8px); transform: translateY(-50%); }
+    .callout-3 { top: 50%; bottom: auto; left: calc(100% + 8px); right: auto; transform: translateY(-50%); }
     .stats-inner { grid-template-columns: repeat(2,1fr); gap: 22px; padding: 26px 22px; }
     .stat-item { border-right: none; border-bottom: 1px solid var(--border-soft); padding: 0 0 16px; }
     .stat-item:nth-child(odd) { border-right: 1px solid var(--border-soft); }
@@ -558,8 +558,8 @@
   }
   @media (max-width: 480px) {
     .hero-name { font-size: 2rem; }
-    .pfp-container { width: 172px; height: 172px; }
-    .callout { font-size: 7.5px; padding: 4px 7px; }
+    .pfp-container { width: 150px; height: 150px; }
+    .callout { font-size: 7.5px; padding: 4px 6px; }
     .hero-ctas { flex-direction: column; }
     .btn-primary, .btn-outline { justify-content: center; }
     .certs-grid, .skills-grid { grid-template-columns: 1fr; }
